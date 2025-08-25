@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Brandon Faruk Villlamarín Cardona - Ingeniero en Sistemas</title>
+  <style>
+    body {
+      margin:0; padding:0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(114deg, #232526 0%, #383a3f 100%);
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+    /* Fondo tipo código como marca de agua más visible */
+    .code-bg-watermark {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.22; /* más visible */
+      background: transparent;
+      overflow: hidden;
+      mix-blend-mode: lighten;
+    }
+    .code-bg-watermark .code-lines {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100vw;
+      min-height: 100vh;
+      font-family: 'Fira Mono', 'Consolas', monospace;
+      font-size: 1.08em;
+      color: #39ff14; /* verde neón más visible */
+      line-height: 1.7;
+      white-space: pre;
+      user-select: none;
+      opacity: 0.82; /* más visible */
+      filter: blur(0.5px); /* menos blur */
+      animation: scroll-codigo-bg 40s linear infinite;
+    }
+    @keyframes scroll-codigo-bg {
+      0% { transform: translateY(0);}
+      100% { transform: translateY(-20%);}
+    }
+    .wrapper {
+      position:relative;
+      z-index:2;
+      max-width:900px;
+      margin:48px auto 48px auto;
+      background:#2c2c34ee;
+      border-radius:28px;
+      box-shadow:0 8px 32px rgba(34,34,34,0.18);
+      overflow:hidden;
+      padding:0;
+    }
+    .header {
+      text-align:center;
+      padding:46px 18px 28px 18px;
+    }
+    .avatar {
+      width:130px; height:130px;
+      border-radius:50%;
+      border:4px solid #39ff14;
+      box-shadow:0 2px 18px #39ff1480;
+      margin-bottom:22px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#232526;
+      margin-left:auto;
+      margin-right:auto;
+      animation: flotar 2.7s ease-in-out infinite alternate;
+    }
+    .avatar span {font-size:54px;color:#39ff14;}
+    @keyframes flotar {
+      0% { transform: translateY(0);}
+      100% { transform: translateY(-14px);}
+    }
+    .nombre {
+      background:linear-gradient(90deg,#39ff14 0%,#1fa2ff 100%);
+      color:#232526;
+      padding:9px 22px;
+      border-radius:18px;
+      font-weight:bold;
+      box-shadow:0 2px 12px #39ff1466;
+      display:inline-block;
+      font-size:1.12em;
+      margin-bottom:10px;
+      letter-spacing:1px;
+      animation: fadein 1.5s;
+    }
+    @keyframes fadein {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .profesion {
+      display:inline-block;
+      font-size:1.09em;
+      color:#232526;
+      background:#39ff14;
+      padding:4px 17px;
+      border-radius:12px;
+      font-weight:bold;
+      margin-bottom:15px;
+      margin-top:10px;
+    }
+    .presentacion {
+      font-size:1.11em;
+      color:#bfc8e2;
+      margin-bottom:16px;
+      margin-top:10px;
+      line-height:1.7;
+      animation: fadein 2s;
+    }
+    .section {
+      padding:32px 32px 20px 32px;
+      border-top:1px solid #222c;
+      margin-top:0;
+      margin-bottom:0;
+      background:transparent;
+    }
+    .section h2 {
+      color:#39ff14;
+      font-size:1.4em;
+      margin-bottom:14px;
+      letter-spacing:1px;
+      font-weight:600;
+    }
+    .sobre-mi {
+      color:#bfc8e2;
+      font-size:1.08em;
+      margin-bottom:8px;
+      line-height:1.8;
+      text-align:center;
+    }
+    .skills-list {
+      display:flex;
+      justify-content:center;
+      gap:24px;
+      margin-bottom:12px;
+      margin-top:10px;
+      flex-wrap:wrap;
+    }
+    .skill-card {
+      background:#232526;
+      border:2px solid #39ff14;
+      color:#39ff14;
+      padding:15px 28px;
+      border-radius:15px;
+      font-size:1.09em;
+      font-family:'Fira Mono','Consolas',monospace;
+      font-weight:500;
+      box-shadow:0 2px 12px #39ff1422;
+      display:flex;
+      align-items:center;
+      gap:11px;
+      margin-bottom:7px;
+      transition: background 0.2s, color 0.2s, transform 0.21s;
+      cursor: pointer;
+      animation: fadein 2.5s;
+    }
+    .skill-card:hover {
+      background: #39ff14;
+      color: #232526;
+      transform: scale(1.09);
+    }
+    .skill-card svg {
+      height:1.4em; width:1.4em; vertical-align:middle;
+      filter: drop-shadow(0 2px 6px #39ff1466);
+    }
+    .projects-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content:center;
+      margin-bottom:18px;
+    }
+    .project-card {
+      background:#24242c;
+      border:2px solid #39ff14;
+      color:#fff;
+      border-radius:14px;
+      box-shadow:0 2px 12px #39ff1422;
+      padding:18px 22px;
+      min-width:250px;
+      max-width:90%;
+      text-align:left;
+      transition: border 0.2s, box-shadow 0.2s, transform 0.2s;
+      margin-bottom:8px;
+      font-size:1em;
+      position:relative;
+      overflow:hidden;
+    }
+    .project-card:hover {
+      border-color: #1fa2ff;
+      box-shadow: 0 4px 24px #39ff1444;
+      transform: translateY(-4px) scale(1.04);
+    }
+    .project-title {
+      font-weight: bold;
+      color: #39ff14;
+      margin-bottom: 7px;
+      font-size:1.09em;
+    }
+    .project-desc {
+      font-size:0.99em;
+      color:#bfc8e2;
+      margin-bottom:2px;
+    }
+    .contact {
+      margin-top:24px;
+      text-align:center;
+    }
+    .contact a {
+      display:inline-block;
+      background:linear-gradient(90deg,#39ff14 0%,#1fa2ff 100%);
+      color:#232526;
+      font-weight:bold;
+      font-size:1.09em;
+      padding:12px 32px;
+      border-radius:30px;
+      text-decoration:none;
+      margin-top:8px;
+      margin-bottom:6px;
+      box-shadow:0 4px 18px #39ff1444;
+      border:none;
+      transition: background 0.18s, color 0.18s, transform 0.13s;
+    }
+    .contact a:hover {
+      background: linear-gradient(90deg,#1fa2ff 0%,#39ff14 100%);
+      color: #232526;
+      transform: scale(1.06);
+    }
+    @media (max-width:750px){
+      .wrapper {padding:0;}
+      .header {padding:28px 6px 18px 6px;}
+      .section {padding:18px 6px 8px 6px;}
+      .skills-list {gap:7px;}
+      .skill-card {font-size:0.9em;padding:9px 10px;}
+      .projects-list {gap:8px;}
+      .project-card {padding:12px 8px; min-width:150px;}
+      h1 {font-size:1.3em;}
+      h2 {font-size:1em;}
+      .code-bg-watermark .code-lines {font-size:0.8em;}
+    }
+  </style>
+</head>
+<body>
+  <!-- Fondo tipo código como marca de agua -->
+  <div class="code-bg-watermark">
+    <div class="code-lines" id="code-lines"></div>
+    <script>
+      // Genera muchas líneas de código para cubrir el fondo
+      const codeBlock = [
+        'let nombre = "Brandon Faruk Villlamarín Cardona";',
+        'let profesion = "Ingeniero en Sistemas";',
+        'const skills = ["Java", "JavaScript", "HTML"];',
+        'function presentacion() {',
+        '  console.log("Estudiante motivado y comprometido con el aprendizaje.");',
+        '  console.log("Interesado en desarrollo web y administración de redes.");',
+        '}',
+        'const email = "brandonvillamarin68@gmail.com";',
+        'const proyectos = [',
+        '  {',
+        '    titulo: "Simulación de redes empresariales en Cisco Packet Tracer",',
+        '    desc: "Implementación de VLANs y switches para segmentar departamentos."',
+        '  },',
+        '  {',
+        '    titulo: "Página web GlobalTrade",',
+        '    desc: "Sitio institucional con estrategia en la nube."',
+        '  }',
+        '];',
+        'presentacion();'
+      ];
+      let fullCode = '';
+      for(let i=0;i<70;i++) {
+        codeBlock.forEach(line => { fullCode += line+'\n'; });
+      }
+      document.getElementById('code-lines').textContent = fullCode;
+    </script>
+  </div>
+
+  <div class="wrapper">
+    <!-- Encabezado y avatar -->
+    <div class="header">
+      <div class="avatar"><span>💻</span></div>
+      <h1><span class="nombre">Brandon Faruk Villlamarín Cardona</span></h1>
+      <h2><span class="profesion">Ingeniero en Sistemas</span></h2>
+      <div class="presentacion">
+        Estudiante de Ingeniería en Sistemas, motivado por el aprendizaje continuo y el crecimiento profesional.<br>
+        Me apasiona explorar nuevas tecnologías, participar en proyectos colaborativos y adquirir experiencia práctica.<br>
+        Mi meta es desarrollar habilidades sólidas en programación, redes y soluciones tecnológicas innovadoras.
+      </div>
+    </div>
+    <!-- Sobre mí -->
+    <div class="section">
+      <h2>Sobre mí</h2>
+      <div class="sobre-mi">
+        Actualmente curso la carrera de Ingeniería en Sistemas.<br>
+        Tengo interés por el desarrollo de software, administración de redes y computación en la nube.<br>
+        Aunque mi experiencia es principalmente académica, disfruto asumir nuevos desafíos y aprender de cada proyecto.<br>
+        Soy una persona responsable, curiosa y comprometida con mi formación.
+      </div>
+    </div>
+    <!-- Skills -->
+    <div class="section">
+      <h2>Skills</h2>
+      <div class="skills-list">
+        <div class="skill-card">
+          <!-- Java SVG -->
+          <svg viewBox="0 0 32 32" fill="currentColor"><path d="M12.5 22.6c0 1.7-2.8 2.8-5.2 2.8 0 0 0 0 0 0 2.4 0 4.9-1.1 4.9-2.8 0-1.1-1.2-2.1-3.4-2.7-0.8 0.1-1.6 0.2-2.4 0.3 2.7 0.3 6.1 1.1 6.1 2.4zM21.2 27.1c-1.9 0-3.8-0.8-5.1-2.1-0.6 0.3-1.2 0.6-1.9 0.7 1.7 1.5 4.1 2.5 6.6 2.5 2.5 0 4.9-0.9 6.6-2.5-0.7-0.1-1.3-0.4-1.9-0.7-1.3 1.3-3.2 2.1-5.1 2.1zM25.2 20.7c-2.2-2.4-4.1-4.2-5.7-5.6-1.6-1.3-2.6-2.5-2.6-3.3 0-0.8 1.1-1.3 2.5-1.3 1.5 0 2.5 0.5 2.5 1.3 0 0.8-1 2-2.6 3.3-1.6 1.3-3.5 3.2-5.7 5.6 1.7 1.9 3.7 3.1 5.7 3.1 2 0 4-1.2 5.7-3.1z"/></svg>
+          Java
+        </div>
+        <div class="skill-card">
+          <!-- JS SVG -->
+          <svg viewBox="0 0 32 32" fill="currentColor"><path d="M2 2v28h28V2H2zm14 26c-2.8 0-5-2.2-5-5h2c0 1.7 1.3 3 3 3s3-1.3 3-3c0-2.5-3-2.7-4.2-2.7H12V18h2.8c1.6 0 5.2 0.2 5.2 4 0 2.8-2.2 5-5 5zm6.5-7.4c-0.7 0-1.4-0.2-2-0.6l1.1-1.8c0.3 0.2 0.7 0.4 1.2 0.4 0.6 0 1-0.3 1-0.7 0-0.5-0.5-0.6-1.1-0.9-1.1-0.5-2.4-1.1-2.4-2.6 0-1.3 1.1-2.2 2.6-2.2 0.8 0 1.5 0.2 2 0.5l-1.1 1.8c-0.3-0.2-0.7-0.3-1.1-0.3-0.5 0-0.9 0.3-0.9 0.7 0 0.5 0.5 0.6 1.1 0.9 1.1 0.5 2.4 1.1 2.4 2.6 0 1.4-1.2 2.3-2.7 2.3z"/></svg>
+          JavaScript
+        </div>
+        <div class="skill-card">
+          <!-- HTML SVG -->
+          <svg viewBox="0 0 32 32" fill="currentColor"><path d="M6 4l2.2 24.2L16 28l7.8-2.2L26 4H6zm14.5 6l-0.2 2.1-0.1 1H11.8l0.1 1.7 7.1 0.1-0.2 2.1-6.9-0.1-0.1 1.7h6.6l-0.2 2-4.9 1.4-4.9-1.4-0.1-1.2 2.7 0.7 2.2-0.6V18l-5.7-1.6-0.5-5.6H22l-0.5 5.6z"/></svg>
+          HTML
+        </div>
+      </div>
+    </div>
+    <!-- Proyectos -->
+    <div class="section">
+      <h2>Proyectos recientes</h2>
+      <div class="projects-list">
+        <div class="project-card">
+          <div class="project-title">Simulación de redes empresariales en Cisco Packet Tracer</div>
+          <div class="project-desc">Implementación de un entorno de red empresarial usando VLANs y configuración avanzada de switches para optimizar la segmentación de departamentos y mejorar la seguridad interna.</div>
+        </div>
+        <div class="project-card">
+          <div class="project-title">Página web GlobalTrade (empresa ficticia de comercio internacional)</div>
+          <div class="project-desc">Diseño y desarrollo del sitio institucional de GlobalTrade, definiendo visión y misión, e incorporando estrategias de tecnología en la nube para potenciar la escalabilidad y eficiencia del negocio.</div>
+        </div>
+      </div>
+    </div>
+    <!-- Contacto -->
+    <div class="section contact">
+      <h2>Contacto</h2>
+      <a href="mailto:brandonvillamarin68@gmail.com">brandonvillamarin68@gmail.com</a>
+    </div>
+  </div>
+</body>
+</html>
